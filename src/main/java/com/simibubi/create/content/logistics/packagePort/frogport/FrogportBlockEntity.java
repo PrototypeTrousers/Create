@@ -8,6 +8,7 @@ import com.simibubi.create.api.equipment.goggles.IHaveHoveringInformation;
 import com.simibubi.create.compat.computercraft.AbstractComputerBehaviour;
 import com.simibubi.create.compat.computercraft.ComputerCraftProxy;
 import com.simibubi.create.compat.computercraft.events.PackageEvent;
+import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorPackage;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.box.PackageStyles;
 import com.simibubi.create.content.logistics.packagePort.PackagePortBlockEntity;
@@ -280,6 +281,21 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 
 	@Override
 	protected void onOpenChange(boolean open) {
+	}
+
+	@Override
+	public boolean isBackedUp(ChainConveyorPackage box) {
+		IItemHandler attachedInv = getAdjacentInventory(Direction.DOWN);
+		if (attachedInv != null) {
+			ItemStack cur = box.item;
+			for (int slot = 0; slot < attachedInv.getSlots(); slot++) {
+				if (cur != attachedInv.insertItem(slot, box.item, true)) {
+					return false;
+				}
+			}
+			return true;
+		}
+		return super.isBackedUp(box);
 	}
 
 	public void tryPullingFromOwnAndAdjacentInventories() {

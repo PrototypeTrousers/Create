@@ -362,7 +362,7 @@ public class ChainConveyorBlockEntity extends KineticBlockEntity implements Tran
 
 		if (ppbe.isAnimationInProgress())
 			return false;
-		if (ppbe.isBackedUp())
+		if (ppbe.isBackedUp(box))
 			return false;
 
 		ppbe.startAnimation(box.item, false);

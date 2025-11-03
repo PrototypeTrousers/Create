@@ -3,6 +3,8 @@ package com.simibubi.create.content.logistics.packagePort;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorPackage;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -57,7 +59,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 		itemHandler = LazyOptional.of(() -> new PackagePortAutomationInventoryWrapper(inventory, this));
 	}
 
-	public boolean isBackedUp() {
+	public boolean isBackedUp(ChainConveyorPackage box) {
 		for (int i = 0; i < inventory.getSlots(); i++)
 			if (inventory.getStackInSlot(i)
 				.isEmpty())
